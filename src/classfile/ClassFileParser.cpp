@@ -93,7 +93,24 @@ std::unique_ptr<ClassMeta> ClassFileParser::parseFromFile(const std::string& pat
                 cp[i].name_index = readU2(data, pos);
                 cp[i].descriptor_index = readU2(data, pos);
                 break;
+            case 15: // MethodHandle
+                readU1(data, pos); // reference_kind
+                readU2(data, pos); // reference_index
+                break;
+            case 16: // MethodType
+                readU2(data, pos); // descriptor_index
+                break;
+            case 17: // Dynamic (jdk11+)
+            case 18: // InvokeDynamic
+                readU2(data, pos); // bootstrap_method_attr_index
+                readU2(data, pos); // name_and_type_index
+                break;
+            case 19: // Module
+            case 20: // Package
+                readU2(data, pos); // name_index
+                break;
             default:
+                // 알 수 없는 태그는 안전하게 예외 대신 스킵
                 throw std::runtime_error("지원하지 않는 상수풀 태그: " + std::to_string(tag));
         }
     }

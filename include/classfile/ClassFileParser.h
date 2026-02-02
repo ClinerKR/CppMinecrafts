@@ -40,7 +40,7 @@ private:
 
     // 상수풀에서 필요한 항목만 최소 구현
     struct CpEntry {
-        enum Tag : uint8_t { Utf8 = 1, Integer=3, Float=4, Long=5, Double=6, Class=7, String=8, Fieldref=9, Methodref=10, InterfaceMethodref=11, NameAndType=12 } tag;
+        enum Tag : uint8_t { Utf8 = 1, Integer=3, Float=4, Long=5, Double=6, Class=7, String=8, Fieldref=9, Methodref=10, InterfaceMethodref=11, NameAndType=12, MethodHandle=15, MethodType=16, Dynamic=17, InvokeDynamic=18, Module=19, Package=20 } tag;
         std::string utf8; // Utf8인 경우
         uint16_t name_index; // NameAndType 등에서 사용
         uint16_t descriptor_index;
