@@ -1,0 +1,27 @@
+# Visual Studio related
+.vs/
+*.suo
+*.user
+*.userosscache
+*.VC.db
+*.VC.opendb
+
+# Build outputs
+bin/
+obj/
+Debug/
+Release/
+*.exe
+*.dll
+*.pdb
+
+# Generated / extracted files
+generated/
+classes/
+
+# Logs and temporary
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
